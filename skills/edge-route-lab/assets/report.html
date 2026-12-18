@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>国内线路优选 · 1Panel</title>
+    <style>
+      :root {
+        --ink: #18273e;
+        --sub: #5e6f88;
+        --muted: #75859a;
+        --line: #e3e8ef;
+        --blue: #285edb;
+        --light: #edf4ff;
+        --green: #00855f;
+        --red: #c03942;
+        --mono: Consolas, "SFMono-Regular", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          14px/1.6 "Segoe UI",
+          "PingFang SC",
+          "Microsoft Yahei",
+          sans-serif;
+        color: var(--ink);
+        background: #f4f6fa;
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      .limit {
+        width: min(1376px, 94%);
+        margin: auto;
+      }
+      a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 24px;
+        letter-spacing: 0.3px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      small,
+      .sub,
+      .hint {
+        color: var(--sub);
+        font-size: 12px;
+      }
+      .num,
+      code {
+        font-family: var(--mono);
+      }
+      button,
+      select,
+      .file {
+        background: white;
+        border: 1px solid #d5deea;
+        color: #32425a;
+        font: inherit;
+        font-size: 13px;
+        line-height: 1.5;
+        border-radius: 6px;
+        padding: 7px 12px;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      select:focus-visible {
+        outline: 2px solid #4080ff;
+        outline-offset: 3px;
+      }
+      button:hover,
+      select:hover,
+      .file:hover {
+        border-color: #9ab5ee;
+        color: var(--blue);
+      }
+      button.primary {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: white;
+      }
+      .flex,
+      .between,
+      .brand,
+      nav,
+      .tabs,
+      .heading,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .between,
+      .heading {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .tools {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .wrap {
+        flex-wrap: wrap;
+      }
+      .bar {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .bar .limit {
+        min-height: 62px;
+        padding: 9px 0;
+      }
+      .brand {
+        font-weight: 650;
+        font-size: 17px;
+        letter-spacing: -0.4px;
+        gap: 9px;
+      }
+      .brand svg {
+        width: 31px;
+        height: 31px;
+      }
+      .bar nav {
+        gap: 26px;
+      }
+      .bar nav a {
+        font-size: 14px;
+        color: #485a74;
+      }
+      .bar nav a:hover {
+        color: var(--blue);
+      }
+      .host {
+        font: 13px var(--mono);
+        padding: 6px 10px;
+        background: #f1f5fc;
+        border-radius: 5px;
+        color: #365078;
+        overflow-wrap: anywhere;
+      }
+      .hero {
+        padding: 24px 0 16px;
+      }
+      .hero .sub {
+        margin-top: 3px;
+        font-size: 13px;
+      }
+      .tabs {
+        gap: 2px;
+        padding: 3px;
+        background: #edf1f7;
+        border-radius: 7px;
+      }
+      .tabs button {
+        border: 0;
+        background: none;
+        padding: 5px 14px;
+        white-space: nowrap;
+      }
+      .tabs button[aria-pressed="true"] {
+        background: white;
+        color: var(--blue);
+        box-shadow: 0 1px 4px #13284d1a;
+        font-weight: 600;
+      }
+      .summary,
+      .panel {
+        border-radius: 11px;
+        background: white;
+        border: 1px solid #dfe6ee;
+        box-shadow: 0 2px 4px #19345a04;
+        overflow: hidden;
+      }
+      .summary {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 20px 0;
+        margin-bottom: 16px;
+      }
+      .summary > div {
+        padding: 0 24px;
+        border-right: 1px solid var(--line);
+      }
+      .summary > div:last-child {
+        border: none;
+      }
+      .summary strong {
+        font:
+          600 28px/1.5 "Segoe UI",
+          sans-serif;
+        letter-spacing: -0.6px;
+        display: block;
+      }
+      .summary small {
+        display: block;
+      }
+      .summary span {
+        font-size: 13px;
+        color: #526481;
+      }
+      .summary .accent {
+        color: var(--blue);
+      }
+      .summary .ok {
+        color: var(--green);
+      }
+      .summary .bad {
+        color: var(--red);
+      }
+      section {
+        margin-bottom: 18px;
+        scroll-margin-top: 12px;
+      }
+      .heading {
+        padding: 18px 22px;
+      }
+      .heading h2 {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .heading h2:before {
+        content: "";
+        width: 3px;
+        height: 17px;
+        border-radius: 1px;
+        background: #3976ee;
+      }
+      .scroll {
+        overflow: auto;
+      }
+      .foot {
+        padding: 13px 22px;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--sub);
+      }
+      table {
+        width: 100%;
+        text-align: left;
+        border-spacing: 0;
+        border-collapse: separate;
+        white-space: nowrap;
+      }
+      th {
+        font-size: 12px;
+        background: #f4f6fa;
+        color: #526079;
+        font-weight: 500;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+      }
+      th,
+      td {
+        padding: 10px 14px;
+        border-bottom: 1px solid #ebeff5;
+      }
+      td {
+        font-size: 13px;
+      }
+      tr:last-child td {
+        border-bottom: 0;
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 22px;
+      }
+      .results td {
+        height: 60px;
+      }
+      .results tr:hover td,
+      .results tr:focus-visible td,
+      #detail tr:hover td {
+        background: #f3f7ff;
+      }
+      .results tr {
+        cursor: pointer;
+      }
+      .results tr.is-chosen td {
+        background: #edf4ff;
+      }
+      .results tr.group td {
+        border-top: 1px solid #dce4f0;
+      }
+      .results .sectionname {
+        font-weight: 600;
+        font-size: 13px;
+        color: #324663;
+      }
+      .results small {
+        display: block;
+        line-height: 1.4;
+        margin-top: 3px;
+        font-weight: 400;
+      }
+      .service {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      .service svg {
+        width: 24px;
+        flex: none;
+      }
+      .service b {
+        font-weight: 600;
+      }
+      .dyn {
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .chip {
+        background: #e7f7ef;
+        color: #087757;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 11px;
+        margin-left: 6px;
+        font-weight: 500;
+      }
+      .label {
+        background: #eef3fd;
+        color: #3f66ad;
+      }
+      .state {
+        font: 600 15px var(--mono);
+      }
+      .ok {
+        color: var(--green);
+      }
+      .bad {
+        color: var(--red);
+      }
+      .warm {
+        color: #b25c08;
+      }
+      .spark {
+        width: 107px;
+        height: 30px;
+        display: block;
+      }
+      .ticks {
+        display: flex;
+        gap: 3px;
+        align-items: center;
+      }
+      .ticks i {
+        display: block;
+        height: 21px;
+        border-radius: 2px;
+        flex: 1;
+        min-width: 3px;
+        max-width: 19px;
+      }
+      .ticks {
+        width: 105px;
+      }
+      .pass {
+        background: #1ab98b;
+      }
+      .fail {
+        background: #f39788;
+      }
+      .dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 5px;
+        border-radius: 2px;
+      }
+      .advice {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        background: #f0f6ff;
+        padding: 14px 18px;
+        color: #345587;
+        border: 1px solid #d8e6ff;
+        border-radius: 9px;
+        margin-bottom: 16px;
+        line-height: 1.7;
+      }
+      .advice b {
+        flex: none;
+        color: #174cb4;
+      }
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--sub);
+        flex-wrap: wrap;
+      }
+      .smallbtn {
+        padding: 2px 8px;
+        color: var(--blue);
+        background: none;
+        border: 0;
+        font-weight: 500;
+      }
+      .breakdown {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        padding: 20px 22px;
+        background: #f9fbff;
+        border-top: 1px solid var(--line);
+      }
+      .breakdown[hidden] {
+        display: none;
+      }
+      .segments {
+        display: flex;
+        overflow: hidden;
+        border-radius: 4px;
+        height: 12px;
+        margin: 10px 0;
+      }
+      .segments span {
+        min-width: 1px;
+      }
+      .measurements {
+        max-height: 380px;
+      }
+      .measurements td {
+        font-size: 12px;
+        font-family: var(--mono);
+      }
+      .measurements th {
+        background: #f3f6fb;
+      }
+      .measurements tr:nth-child(even) td {
+        background: #fafbfd;
+      }
+      .tip {
+        font-size: 13px;
+        color: var(--sub);
+        margin-top: 6px;
+      }
+      .format {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      /* Request path */
+      .flowGrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 330px;
+        border-top: 1px solid var(--line);
+      }
+      .graph {
+        background: radial-gradient(#dfe6f1 0.75px, transparent 0.85px) 0 0/19px 19px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 20px 28px;
+      }
+      .graph svg {
+        flex: none;
+      }
+      .node,
+      .visitor {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        line-height: 1.5;
+      }
+      .node {
+        background: white;
+        border: 1.5px solid #bdcce1;
+        border-radius: 10px;
+        text-align: center;
+        min-width: 220px;
+        padding: 12px 17px;
+        box-shadow: 0 2px 3px #0a305606;
+      }
+      .node b {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .node small {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      .node svg,
+      .visitor svg {
+        width: 29px;
+        height: 29px;
+      }
+      .dns {
+        display: block;
+        width: min(590px, 98%);
+        text-align: left;
+      }
+      .dns .between {
+        justify-content: space-between;
+      }
+      .record {
+        background: #f7f9fc;
+        border: 1px solid #e5ebf3;
+        border-radius: 6px;
+        padding: 9px 10px;
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 7px;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .record code {
+        overflow-wrap: anywhere;
+      }
+      .linker {
+        position: relative;
+        width: 1.5px;
+        height: 32px;
+        background: #7a93b7;
+      }
+      .linker:after {
+        content: "";
+        position: absolute;
+        left: -3.3px;
+        bottom: -2px;
+        border: 4px solid transparent;
+        border-top: 7px solid #7a93b7;
+        border-bottom: 0;
+      }
+      .linker span {
+        position: absolute;
+        left: 10px;
+        top: 6px;
+        white-space: nowrap;
+        color: #476a9c;
+        font: 12px var(--mono);
+      }
+      .gold {
+        background: #fff9dc;
+        border-color: #e9cd66;
+      }
+      .sky {
+        background: #eef5ff;
+        border-color: #8cabef;
+        border-radius: 38px;
+        min-width: 0;
+        flex: 1;
+      }
+      .fork {
+        display: flex;
+        width: min(650px, 100%);
+        justify-content: space-between;
+        gap: 6%;
+      }
+      .curve {
+        width: min(650px, 100%);
+        height: 39px;
+        display: block;
+      }
+      .server {
+        background: #f2faf7;
+        border-color: #94c7b9;
+      }
+      .side {
+        background: #f9fbfe;
+        border-left: 1px solid var(--line);
+        padding: 24px;
+      }
+      .side h3 {
+        margin-bottom: 13px;
+      }
+      .side p {
+        font-size: 13px;
+        line-height: 1.85;
+        color: var(--sub);
+        margin: 7px 0;
+      }
+      .side dl {
+        margin: 0 0 22px;
+      }
+      .side dt {
+        margin: 14px 0 4px;
+        font-size: 12px;
+        color: var(--sub);
+      }
+      .side dd {
+        margin: 0;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+      }
+      .side dd + dt {
+        border-top: 1px solid #e3e9f0;
+        padding-top: 10px;
+      }
+      .side code {
+        font-size: 12px;
+      }
+      .side .notice {
+        padding: 12px;
+        background: #eaf2ff;
+        border-radius: 7px;
+        color: #345587;
+      }
+      /* Region view */
+      .geoGrid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        border-top: 1px solid var(--line);
+      }
+      .geoGrid > div:first-child {
+        padding: 22px;
+        border-right: 1px solid var(--line);
+      }
+      .tiles {
+        margin: 15px auto;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        grid-template-rows: repeat(9, 31px);
+        gap: 4px;
+        max-width: 520px;
+      }
+      .tiles button {
+        font-size: 12px;
+        padding: 0;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        font-weight: 500;
+      }
+      .tiles button:hover,
+      .tiles button.active {
+        border-color: #174cb4;
+        outline: 1px solid #174cb4;
+      }
+      .geoGrid .scroll {
+        padding: 16px 18px;
+      }
+      .geoGrid td,
+      .geoGrid th {
+        text-align: center;
+        padding: 10px;
+      }
+      .geoGrid td:first-child {
+        text-align: left;
+      }
+      .geoGrid td:last-child {
+        color: #285edb;
+        background: #f4f8ff;
+        font-weight: 600;
+      }
+      .geoGrid .title {
+        margin-bottom: 14px;
+      }
+      .info {
+        padding: 16px 22px;
+        color: var(--sub);
+        font-size: 13px;
+      }
+      .article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 0 22px 22px;
+      }
+      .article > div {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .article p,
+      details p {
+        font-size: 14px;
+        color: #52617a;
+        line-height: 1.85;
+        margin-top: 7px;
+      }
+      details {
+        border-top: 1px solid var(--line);
+        padding: 16px 22px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details h3 {
+        margin-top: 12px;
+      }
+      .compression {
+        padding: 12px 0 6px;
+      }
+      .compression div {
+        display: grid;
+        grid-template-columns: 104px 1fr 95px;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 9px;
+      }
+      .compression i {
+        height: 9px;
+        background: #4377e8;
+        border-radius: 4px;
+      }
+      footer {
+        margin: 20px 0 32px;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        font-size: 13px;
+      }
+      .topology-panel {
+        position: relative;
+      }
+      button[disabled] {
+        cursor: default;
+      }
+      @media (max-width: 990px) {
+        .flowGrid,
+        .geoGrid {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          border-top: 1px solid var(--line);
+          border-left: 0;
+        }
+        .summary > div {
+          padding: 0 14px;
+        }
+        .summary strong {
+          font-size: 24px;
+        }
+        .bar nav {
+          order: 3;
+          width: 100%;
+          gap: 16px;
+          overflow: auto;
+          white-space: nowrap;
+        }
+        .bar nav a {
+          font-size: 13px;
+        }
+        .breakdown {
+          grid-template-columns: 1fr;
+        }
+        .geoGrid > div:first-child {
+          border-right: 0;
+        }
+        .results td,
+        .results th {
+          padding: 9px;
+        }
+        .results th:first-child,
+        .results td:first-child {
+          padding-left: 14px;
+        }
+      }
+      @media (max-width: 640px) {
+        .host {
+          font-size: 11px;
+        }
+        .brand {
+          font-size: 15px;
+        }
+        .hero {
+          padding: 16px 0 12px;
+        }
+        .summary {
+          grid-template-columns: 1fr 1fr;
+          gap: 14px 0;
+          padding: 14px 0;
+        }
+        .summary strong {
+          font-size: 23px;
+        }
+        .summary span {
+          font-size: 12px;
+        }
+        .article {
+          grid-template-columns: 1fr;
+          padding: 0 12px 12px;
+        }
+        .heading,
+        .foot,
+        .side,
+        .info,
+        .breakdown,
+        details {
+          padding: 14px;
+        }
+        .tabs button {
+          padding: 5px 9px;
+        }
+        .advice {
+          display: block;
+          padding: 12px;
+        }
+        .advice b {
+          margin-right: 8px;
+        }
+        .graph {
+          padding: 14px 8px;
+        }
+        .graph .node {
+          padding: 9px 7px;
+        }
+        .graph .sky {
+          gap: 4px;
+          flex-direction: column;
+        }
+        .sky b {
+          font-size: 13px;
+        }
+        .graph small {
+          font-size: 11px;
+        }
+        .linker span {
+          font-size: 10px;
+        }
+        .geoGrid > div:first-child {
+          padding: 10px;
+        }
+        .tiles {
+          gap: 2px;
+          grid-template-rows: repeat(9, 28px);
+        }
+        .tiles button {
+          font-size: 10px;
+        }
+        .tabs {
+          flex-wrap: wrap;
+        }
+        .bar .between {
+          gap: 8px;
+        }
+        .record {
+          font-size: 11px;
+        }
+        .results td:nth-child(2),
+        .results th:nth-child(2) {
+          position: sticky;
+          left: 0;
+          z-index: 1;
+          background: #fff;
+          box-shadow: 1px 0 #e2e8f0;
+        }
+        .summary > div:nth-child(2) {
+          border: 0;
+        }
+        .compression div {
+          grid-template-columns: 86px 1fr 74px;
+          font-size: 12px;
+        }
+        .regionops {
+          gap: 4px;
+        }
+        .regionops select {
+          max-width: 170px;
+        }
+      }
+      @media print {
+        body {
+          background: white;
+        }
+        .tools,
+        .bar nav,
+        .file,
+        button.primary,
+        .smallbtn {
+          display: none;
+        }
+        main,
+        .limit {
+          width: 100%;
+        }
+        .scroll {
+          max-height: none;
+          overflow: visible;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+        td,
+        th,
+        .results td,
+        .results th {
+          padding: 3px;
+          font-size: 10px;
+        }
+        .graph {
+          break-inside: avoid;
+        }
+        .spark {
+          width: 68px;
+        }
+        .ticks {
+          width: 56px;
+        }
+        .flowGrid,
+        .geoGrid {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          break-inside: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <div class="limit between">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="9" fill="#285edb" />
+            <path d="M6 21l7-11 6 11 7-11" stroke="white" stroke-width="2.4" />
+            <g fill="white">
+              <circle cx="6" cy="21" r="2.5" />
+              <circle cx="13" cy="10" r="2.5" />
+              <circle cx="19" cy="21" r="2.5" />
+              <circle cx="26" cy="10" r="2.5" />
+            </g></svg
+          >Edge Route Lab
+        </div>
+        <nav>
+          <a href="#lines">线路对比</a><a href="#network">网络结构</a><a href="#area">地区测速</a
+          ><a href="#observations">数据明细</a><a href="#findings">优化建议</a>
+        </nav>
+        <div id="host" class="host"></div>
+      </div>
+    </header>
+    <main>
+      <div class="hero between">
+        <div>
+          <h1>国内访问线路优选</h1>
+          <p class="sub" id="period"></p>
+        </div>
+        <div class="tools">
+          <button id="print">打印报告</button><button class="primary" id="download">↓ 导出测速数据</button>
+        </div>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div id="advice" class="advice"></div>
+      <section class="panel" id="lines">
+        <div class="heading">
+          <h2>入口质量对比</h2>
+          <div class="tools">
+            <div class="tabs" id="tests"></div>
+            <select id="phase" aria-label="测试阶段"></select
+            ><select id="order" aria-label="排序">
+              <option value="group">按线路分组</option>
+              <option value="success">成功率优先</option>
+              <option value="fast">完整耗时升序</option>
+            </select>
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="results">
+            <thead>
+              <tr>
+                <th>线路类型</th>
+                <th>入口 / 目标地址</th>
+                <th>接入节点</th>
+                <th>完整耗时趋势</th>
+                <th>请求结果 · 按时间</th>
+                <th>成功率</th>
+                <th>TCP 中位</th>
+                <th>响应头中位</th>
+                <th>完整耗时中位</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="quality"></tbody>
+          </table>
+        </div>
+        <div class="breakdown" id="breakdown" hidden></div>
+        <div class="foot between">
+          <div class="legend">
+            <span><i class="dot pass"></i>通过</span><span><i class="dot fail"></i>未通过</span
+            ><span>每格一次请求 · 点击行查看阶段耗时</span>
+          </div>
+          <span id="context"></span>
+        </div>
+      </section>
+      <section class="panel" id="network">
+        <div class="heading">
+          <h2>网络结构</h2>
+          <div class="tabs" id="views">
+            <button aria-pressed="true">当前部署</button><button aria-pressed="false">候选方案</button>
+          </div>
+        </div>
+        <div class="flowGrid">
+          <div id="graph" class="graph"></div>
+          <aside id="side" class="side"></aside>
+        </div>
+      </section>
+      <section class="panel" id="area">
+        <div class="heading">
+          <h2>国内地区与运营商</h2>
+          <div class="tools regionops">
+            <select id="areaTest" aria-label="地区测试项目"></select
+            ><select id="areaRoute" aria-label="地区入口"></select
+            ><select id="isp" aria-label="运营商"></select
+            ><label class="file" for="import">导入拨测 JSON</label
+            ><input id="import" hidden type="file" accept=".json,application/json" />
+          </div>
+        </div>
+        <div class="geoGrid">
+          <div>
+            <div class="between">
+              <b id="selected">全国分省示意</b><span class="sub" id="coverage"></span>
+            </div>
+            <div class="tiles" id="tiles"></div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <div class="scroll">
+            <div class="between title">
+              <b id="areatitle">运营商统计</b><button class="smallbtn" id="reset">查看全部地区</button>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>来源网络</th>
+                  <th>成功 / 总数</th>
+                  <th>最快</th>
+                  <th>最慢</th>
+                  <th>平均耗时</th>
+                </tr>
+              </thead>
+              <tbody id="regional"></tbody>
+            </table>
+            <div class="tip" id="regionalNote"></div>
+          </div>
+        </div>
+        <div class="foot between">
+          <span id="importstatus" role="status"></span>
+          <div class="tools">
+            <button class="smallbtn" id="cleanImport" hidden>清除本次导入</button
+            ><button class="smallbtn" id="sample">下载导入模板</button>
+          </div>
+        </div>
+      </section>
+      <section class="panel" id="observations">
+        <div class="heading">
+          <h2>测速明细</h2>
+          <div class="tools">
+            <span class="sub" id="count"></span
+            ><select id="rawTest" aria-label="明细项目"></select
+            ><select id="route" aria-label="筛选线路"></select
+            ><select id="status" aria-label="筛选状态">
+              <option value="all">全部结果</option>
+              <option value="pass">通过</option>
+              <option value="fail">未通过</option>
+            </select>
+          </div>
+        </div>
+        <div class="scroll measurements">
+          <table>
+            <thead>
+              <tr id="head"></tr>
+            </thead>
+            <tbody id="detail"></tbody>
+          </table>
+        </div>
+        <div class="foot">
+          耗时单位为毫秒。响应头从建连开始累计，TCP 列在代理组包含 CONNECT 时间。失败保留实际结束时间。
+        </div>
+      </section>
+      <section class="panel" id="findings">
+        <div class="heading"><h2>实验结论与优化建议</h2></div>
+        <div id="cards" class="article"></div>
+        <div id="extra"></div>
+      </section>
+      <footer><span class="sub">Edge Route Lab · 离线报告</span><a href="#">回到顶部 ↑</a></footer>
+    </main>
+    <script type="application/json" id="dataset">
+      REPORT_DATA
+    </script>
+    <script>
+      "use strict";
+      const { rows, notes: n } = JSON.parse(document.getElementById("dataset").textContent);
+      const $ = (id) => document.getElementById(id);
+      function el(tag, text, cls) {
+        const x = document.createElement(tag);
+        x.textContent = text ?? "";
+        if (cls) x.className = cls;
+        return x;
+      }
+      function unique(values) {
+        return [...new Set(values.filter(Boolean))];
+      }
+      function median(values) {
+        const nums = values.filter(Number.isFinite).sort((a, b) => a - b);
+        return nums.length
+          ? (nums[Math.floor((nums.length - 1) / 2)] + nums[Math.floor(nums.length / 2)]) / 2
+          : null;
+      }
+      function fmt(ms) {
+        return ms == null ? "—" : ms < 1000 ? Math.round(ms) + " ms" : (ms / 1000).toFixed(2) + " s";
+      }
+      function pct(x) {
+        return Math.round(1000 * x) / 10 + "%";
+      }
+      function choose(id, values, all) {
+        const sel = $(id);
+        const prev = sel.value;
+        sel.replaceChildren();
+        if (all) sel.add(new Option(all, ""));
+        for (const value of values) sel.add(new Option(value, value));
+        if (values.includes(prev)) sel.value = prev;
+      }
+      function download(data, name) {
+        const a = el("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+      function tableRow(parent, values) {
+        const row = parent.insertRow();
+        for (const val of values) {
+          const td = row.insertCell();
+          if (val instanceof Node) td.append(val);
+          else td.textContent = val ?? "—";
+        }
+        return row;
+      }
+      function icon(type) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 32 32");
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("fill", "none");
+        svg.setAttribute("stroke", "#38587d");
+        svg.setAttribute("stroke-width", "1.6");
+        svg.setAttribute("stroke-linecap", "round");
+        svg.setAttribute("stroke-linejoin", "round");
+        const shapes = {
+          cloud:
+            '<path fill="#ff8317" stroke="none" d="M1 21a6 6 0 0 1 6-6 9.2 9.2 0 0 1 18 1c4-.4 6 2.5 6 6H1Z"/><path stroke="white" d="M4 19h16l2-3M24 19h5"/>',
+          person: '<circle cx="16" cy="9" r="6.4"/><path d="M3 29a13 12 0 1 1 26 0"/>',
+          server:
+            '<rect x="3" y="4" width="26" height="10" rx="2"/><rect x="3" y="18" width="26" height="10" rx="2"/><path d="M8 9h2M8 23h2M22 9h2M22 23h2"/>',
+          switch: '<path stroke="#316cde" d="M4 9h23l-5-5M28 23H5l5 5M9 9l13 14M9 23 22 9"/>',
+          proxy:
+            '<circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="6" ry="12"/><path d="M4 16h24"/>',
+        };
+        svg.innerHTML = shapes[type] || shapes.server;
+        return svg;
+      }
+      const host = rows[0].host,
+        tests = unique(rows.map((r) => r.test)),
+        routes = unique(rows.map((r) => r.route));
+      const groups = { default: "默认解析", candidate: "社区优选", origin: "源站对照", proxy: "代理对照" };
+      const passed = (a) => a.filter((r) => r.ok);
+      const timing = (a, k) => median(passed(a).map((r) => r[k]));
+      const count = (a) => passed(a).length + "/" + a.length;
+      const firstTest = tests[0];
+      let test = firstTest,
+        picked = "";
+      $("host").textContent = host;
+      document.title = host + " · 国内线路优选";
+      $("period").textContent =
+        rows[0].time.slice(0, 10) +
+        "　" +
+        rows[0].time.slice(11, 16) +
+        " – " +
+        rows.at(-1).time.slice(11, 16) +
+        "　UTC" +
+        rows[0].time.slice(-6) +
+        "　·　" +
+        routes.length +
+        " 条路径　·　" +
+        rows.length +
+        " 次请求";
+      const defaultStats = [
+        ["测试项目", tests.length, tests.join(" / ")],
+        ["采样请求", rows.length, "包含超时与失败"],
+        ["通过校验", count(rows), "全部项目汇总"],
+        [
+          "候选入口",
+          unique(rows.filter((r) => r.kind === "candidate").map((r) => r.route)).length,
+          "独立测试地址",
+        ],
+      ];
+      for (const [name, value, desc] of n.stats || defaultStats) {
+        const box = el("div");
+        box.append(
+          el("span", name),
+          el("strong", value, String(value).startsWith("0 /") ? "bad" : "accent"),
+          el("small", desc),
+        );
+        $("summary").append(box);
+      }
+      $("advice").append(
+        el("b", "选线建议"),
+        el("span", n.lead || "先比较成功率，再对照首页响应与关键静态文件的完整下载时间。"),
+      );
+      $("download").onclick = () => download(rows, host + "-requests.json");
+      $("print").onclick = () => window.print();
+      function spark(records, max) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 106 30");
+        svg.setAttribute("class", "spark");
+        const pts = records.map((r, i) => [
+          records.length === 1 ? 53 : 4 + (98 * i) / (records.length - 1),
+          26 - 21 * Math.min(r.total / max, 1),
+        ]);
+        const path = pts.map((v) => v.join(",")).join(" ");
+        const color = records.every((r) => r.ok)
+          ? "#00a97d"
+          : records.every((r) => !r.ok)
+            ? "#ed897b"
+            : "#dd8d31";
+        svg.innerHTML =
+          '<polygon fill="' +
+          color +
+          '" opacity=".09" points="4,28 ' +
+          path +
+          ' 102,28"/><polyline points="' +
+          path +
+          '" fill="none" stroke="' +
+          color +
+          '" stroke-width="1.6"/>' +
+          pts
+            .map(
+              ([x, y], i) =>
+                '<circle cx="' +
+                x +
+                '" cy="' +
+                y +
+                '" r="2.6" fill="' +
+                (records[i].ok ? "#00a97d" : "#ed7766") +
+                '"/>',
+            )
+            .join("");
+        return svg;
+      }
+      function changeTest(name) {
+        test = name;
+        picked = "";
+        for (const b of $("tests").children) b.setAttribute("aria-pressed", b.textContent === name);
+        choose("phase", unique(rows.filter((r) => r.test === test).map((r) => r.phase)), "全部阶段");
+        render();
+      }
+      function render() {
+        const visible = rows.filter(
+          (r) => r.test === test && (!$("phase").value || r.phase === $("phase").value),
+        );
+        const ordered = unique(visible.map((r) => r.route)).map((id) => {
+          const all = visible.filter((r) => r.route === id);
+          return {
+            id,
+            all,
+            kind: all[0].kind,
+            ratio: passed(all).length / all.length,
+            total: timing(all, "total"),
+          };
+        });
+        const bySpeed = (a, b) => (a.total ?? Infinity) - (b.total ?? Infinity);
+        const order = $("order").value;
+        const rank = Object.keys(groups);
+        ordered.sort((a, b) =>
+          order === "fast"
+            ? bySpeed(a, b)
+            : order === "success"
+              ? b.ratio - a.ratio || bySpeed(a, b)
+              : rank.indexOf(a.kind) - rank.indexOf(b.kind) || a.id.localeCompare(b.id),
+        );
+        const max = Math.max(...visible.map((r) => r.total), 1);
+        $("quality").replaceChildren();
+        $("breakdown").hidden = true;
+        for (const [i, g] of ordered.entries()) {
+          const label = el("div", "", "sectionname");
+          if (order !== "group" || !i || g.kind !== ordered[i - 1].kind)
+            label.textContent = groups[g.kind] || g.kind;
+          const target = el("div", "", "service");
+          const text = el("div");
+          text.append(el("b", g.id));
+          if (g.kind === "default") text.append(el("span", "DNS", "chip"));
+          if (g.kind === "candidate") text.append(el("span", "候选", "chip label"));
+          text.append(el("small", n.addresses?.[g.id] || g.all[0].address || "", "dyn"));
+          target.append(icon(["proxy", "origin"].includes(g.kind) ? g.kind : "cloud"), text);
+          const ticks = el("div", "", "ticks");
+          for (const r of g.all) {
+            const cell = el("i", "", r.ok ? "pass" : "fail");
+            cell.title = [r.time.slice(11, 19), r.phase, r.ok ? "通过" : r.error, fmt(r.total)].join(" · ");
+            ticks.append(cell);
+          }
+          const ratio = el("div");
+          ratio.append(
+            el("b", pct(g.ratio), "state " + (g.ratio === 1 ? "ok" : g.ratio >= 0.5 ? "warm" : "bad")),
+            el("small", count(g.all) + " 次"),
+          );
+          const dataBtn = el("button", "记录 ↗", "smallbtn");
+          dataBtn.onclick = (e) => {
+            e.stopPropagation();
+            $("route").value = g.id;
+            $("rawTest").value = test;
+            $("status").value = "all";
+            raw();
+            $("observations").scrollIntoView();
+          };
+          const row = tableRow($("quality"), [
+            label,
+            target,
+            unique(g.all.map((r) => r.pop)).join(" / ") || "—",
+            spark(g.all, max),
+            ticks,
+            ratio,
+            fmt(median(g.all.map((r) => r.tcp))),
+            fmt(timing(g.all, "first")),
+            el("b", fmt(g.total)),
+            dataBtn,
+          ]);
+          row.tabIndex = 0;
+          row.onclick = () => {
+            picked = picked === g.id ? "" : g.id;
+            render();
+          };
+          row.onkeydown = (e) => {
+            if (e.target === row && e.key === "Enter") row.click();
+          };
+          if (i && label.textContent && order === "group") row.classList.add("group");
+          if (g.id === picked) {
+            row.classList.add("is-chosen");
+            breakdown(g);
+          }
+        }
+        $("context").textContent = (n.tests?.[test] || test) + "　通过 " + count(visible);
+      }
+      function breakdown(g) {
+        const box = $("breakdown");
+        box.hidden = false;
+        box.replaceChildren();
+        const left = el("div"),
+          right = el("div");
+        box.append(left, right);
+        left.append(el("b", g.id + " · 成功样本平均耗时"));
+        const good = passed(g.all).filter((r) => [r.tcp, r.tls, r.first].every(Number.isFinite));
+        if (good.length) {
+          const parts = [
+            ["建连", "#3475d7", (r) => r.tcp],
+            ["TLS", "#74abf7", (r) => r.tls],
+            ["等待响应头", "#e7a245", (r) => r.first - r.tcp - r.tls],
+            ["下载", "#0ca884", (r) => r.total - r.first],
+          ];
+          const strip = el("div", "", "segments"),
+            legend = el("div", "", "legend");
+          for (const [title, color, fn] of parts) {
+            const ms = good.reduce((s, r) => s + fn(r), 0) / good.length;
+            const seg = el("span");
+            seg.style.flex = Math.max(ms, 0);
+            seg.style.background = color;
+            strip.append(seg);
+            const item = el("span", title + " " + fmt(ms)),
+              mark = el("i", "", "dot");
+            mark.style.background = color;
+            item.prepend(mark);
+            legend.append(item);
+          }
+          left.append(strip, legend);
+        } else left.append(el("p", "本组没有可分解的完整成功请求。", "tip"));
+        right.append(el("b", "未通过阶段"));
+        const errors = g.all.filter((r) => !r.ok).map((r) => r.error || "未知");
+        right.append(
+          el(
+            "p",
+            unique(errors)
+              .map((e) => e + " × " + errors.filter((x) => x === e).length)
+              .join("　") || "全部请求均通过校验。",
+            "tip",
+          ),
+        );
+      }
+      for (const name of tests) {
+        const b = el("button", name);
+        b.onclick = () => changeTest(name);
+        $("tests").append(b);
+      }
+      $("phase").onchange = () => {
+        picked = "";
+        render();
+      };
+      $("order").onchange = render;
+      changeTest(test);
+      const topol = n.topology || {};
+      function node(type, title, caption, cls = "") {
+        const box = el("div", "", "node " + cls),
+          label = el("div");
+        label.append(el("b", title));
+        if (caption) label.append(el("small", caption));
+        box.append(icon(type), label);
+        return box;
+      }
+      function arrow(text) {
+        const line = el("div", "", "linker");
+        if (text) line.append(el("span", text));
+        return line;
+      }
+      function branch(merge) {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("viewBox", "0 0 600 40");
+        svg.setAttribute("preserveAspectRatio", "none");
+        svg.setAttribute("class", "curve");
+        svg.innerHTML =
+          '<path fill="none" stroke="#7692ba" stroke-width="1.5" d="M300 0 C300 22 140 12 140 40 M300 0 C300 22 460 12 460 40"/>';
+        if (merge) svg.style.transform = "scaleY(-1)";
+        return svg;
+      }
+      function network(plan) {
+        const area = $("graph"),
+          side = $("side");
+        area.replaceChildren();
+        side.replaceChildren();
+        const visitor = el("div", "", "visitor");
+        visitor.append(icon("person"), el("b", "访客浏览器"));
+        const dns = el("div", "", "node dns"),
+          title = el("div", "", "between"),
+          brand = el("div", "", "flex");
+        brand.append(icon("cloud"), el("b", "Cloudflare DNS"));
+        title.append(brand, el("small", plan ? "独立测试子域名 · 方案示意" : topol.record || "记录待核对"));
+        const record = el("div", "", "record");
+        record.append(
+          el("code", plan ? topol.trial || "测试域名待定" : host),
+          el("b", plan ? "CNAME" : topol.type || "待核对", "chip label"),
+          el("span", plan ? "调度域名" : topol.proxy || "待确认", "chip"),
+        );
+        dns.append(title, record);
+        area.append(visitor, arrow(), dns, arrow(plan ? "DNS" : "HTTPS"));
+        if (plan) {
+          area.append(node("switch", "分地区调度", "先验证 SaaS 主机名和回退源", "gold"), branch(false));
+          const fork = el("div", "", "fork");
+          fork.append(
+            node("cloud", "默认解析", "其他地区", "sky"),
+            node("cloud", "优选入口", "中国大陆 · 按运营商", "sky"),
+          );
+          area.append(
+            fork,
+            branch(true),
+            node("cloud", "Cloudflare for SaaS", "验证 Host / SNI / TLS", "sky"),
+          );
+        } else if (topol.edge !== false) {
+          area.append(
+            node("cloud", topol.edge || "Cloudflare 边缘待核对", topol.ssl || "证书模式待核对", "gold"),
+          );
+        }
+        area.append(
+          arrow(topol.upstream || "回源"),
+          node("server", topol.server || "源站待核对", topol.forward || "", "server"),
+          arrow(topol.listener || ""),
+          node("switch", "1Panel · OpenResty", topol.dispatch || "按域名分发", "sky"),
+          arrow(),
+          node("server", topol.app || host, topol.backend || "站点服务"),
+        );
+        side.append(el("h3", plan ? "试点前检查" : "配置快照"));
+        const list = el("dl");
+        for (const [name, value] of (plan ? topol.checks : topol.facts) || []) {
+          list.append(el("dt", name), el("dd", value));
+        }
+        side.append(list);
+        side.append(
+          el(
+            "p",
+            plan
+              ? "候选方案尚未上线。切换前先保存 DNS 和回源规则，验证同一页面、登录接口与静态文件。"
+              : topol.note || "按测试时记录的 DNS、回源和站点信息生成。",
+            "notice",
+          ),
+        );
+        [...$("views").children].forEach((b, i) => b.setAttribute("aria-pressed", i === Number(plan)));
+      }
+      [...$("views").children].forEach((b, i) => (b.onclick = () => network(i === 1)));
+      network(false);
+      const provinces = [
+        "黑龙江:10:1",
+        "吉林:10:2",
+        "辽宁:9:3",
+        "内蒙古:7:2",
+        "新疆:1:3",
+        "甘肃:3:3",
+        "宁夏:4:3",
+        "北京:7:3",
+        "天津:8:3",
+        "青海:2:4",
+        "陕西:5:4",
+        "山西:6:4",
+        "河北:7:4",
+        "山东:8:4",
+        "西藏:1:5",
+        "四川:3:5",
+        "重庆:4:5",
+        "湖北:6:5",
+        "河南:7:5",
+        "安徽:8:5",
+        "江苏:9:5",
+        "上海:10:5",
+        "云南:3:7",
+        "贵州:4:6",
+        "湖南:6:6",
+        "江西:7:6",
+        "浙江:9:6",
+        "广西:5:7",
+        "广东:6:7",
+        "福建:8:7",
+        "台湾:9:8",
+        "澳门:6:8",
+        "香港:7:8",
+        "海南:5:9",
+      ].map((x) => x.split(":"));
+      const carriers = ["电信", "联通", "移动"];
+      const buckets = ["#dfe5ee", "#ffb9b4", "#ffdb96", "#d6ec98", "#83dba8", "#28b081"];
+      const speeds = ["未采样", "全部失败", "> 3 秒", "1～3 秒", "0.5～1 秒", "≤ 0.5 秒"];
+      const keyFor = (v) => (v == null ? 1 : v > 3000 ? 2 : v > 1000 ? 3 : v > 500 ? 4 : 5);
+      for (const [i, v] of speeds.entries()) {
+        const l = el("span", v),
+          d = el("i", "", "dot");
+        d.style.background = buckets[i];
+        l.prepend(d);
+        $("legend").append(l);
+      }
+      let selected = "",
+        imports = [];
+      const avg = (a) =>
+        passed(a).length ? passed(a).reduce((v, r) => v + r.total, 0) / passed(a).length : null;
+      const regionData = () => rows.concat(n.regions || [], imports);
+      function regional() {
+        const data = regionData().filter(
+          (r) =>
+            r.test === $("areaTest").value &&
+            (!$("areaRoute").value || r.route === $("areaRoute").value) &&
+            (!$("isp").value || r.isp === $("isp").value),
+        );
+        const known = data.filter((r) => r.province);
+        $("coverage").textContent = unique(known.map((r) => r.province)).length + " / 34 已采样";
+        $("selected").textContent = selected || "分省耗时示意 · 平均值";
+        $("tiles").replaceChildren();
+        for (const [name, x, y] of provinces) {
+          const points = known.filter((r) => r.province === name),
+            value = avg(points);
+          const tile = el("button", name, selected === name ? "active" : "");
+          tile.style.gridArea = y + " / " + x;
+          tile.style.backgroundColor = buckets[points.length ? keyFor(value) : 0];
+          tile.title = name + " · " + (points.length ? count(points) + " 次通过 · " + fmt(value) : "未采样");
+          tile.onclick = () => {
+            selected = selected === name ? "" : name;
+            regional();
+          };
+          $("tiles").append(tile);
+        }
+        const sample = selected ? known.filter((r) => r.province === selected) : data;
+        const table = $("regional");
+        table.replaceChildren();
+        function line(name, values) {
+          const numbers = passed(values).map((r) => r.total);
+          tableRow(table, [
+            name,
+            values.length ? count(values) : "—",
+            numbers.length ? fmt(Math.min(...numbers)) : "—",
+            numbers.length ? fmt(Math.max(...numbers)) : "—",
+            fmt(avg(values)),
+          ]);
+        }
+        line("全部样本", sample);
+        for (const carrier of unique(carriers.concat(sample.map((r) => r.isp))))
+          line(
+            carrier,
+            sample.filter((r) => r.isp === carrier),
+          );
+        if (sample.some((r) => !r.isp))
+          line(
+            "运营商未标注",
+            sample.filter((r) => !r.isp),
+          );
+        $("regionalNote").textContent = known.length
+          ? "每格对应探针所在省份，可点击筛选。各地汇总使用成功请求的完整耗时。"
+          : "本组没有带省份的探针数据。HKG、LAX 等是接入节点，无法据此推断访客省份。";
+        $("importstatus").textContent = imports.length
+          ? "本地导入 " + imports.length + " 条，仅参与地区统计。"
+          : "支持本报告的 JSON 记录格式，需提供省份和运营商。";
+        $("cleanImport").hidden = !imports.length;
+      }
+      function regionFilters() {
+        const data = regionData();
+        choose("areaTest", unique(data.map((r) => r.test)));
+        choose("areaRoute", unique(data.map((r) => r.route)), "全部入口");
+        choose("isp", unique(carriers.concat(data.map((r) => r.isp))), "全部运营商");
+        selected = "";
+        regional();
+      }
+      for (const field of ["areaTest", "areaRoute", "isp"])
+        $(field).onchange = () => {
+          selected = "";
+          regional();
+        };
+      $("reset").onclick = () => {
+        selected = "";
+        $("isp").value = "";
+        regional();
+      };
+      $("sample").onclick = () =>
+        download(
+          [
+            {
+              host,
+              province: "填写省份简称",
+              isp: "电信",
+              route: "填写线路",
+              test: firstTest,
+              ok: true,
+              total: null,
+              time: "填写采样时间",
+            },
+          ],
+          "regional-template.json",
+        );
+      $("import").onchange = async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          if (file.size > 5000000) throw Error();
+          const d = JSON.parse(await file.text());
+          if (
+            !Array.isArray(d) ||
+            !d.length ||
+            !d.every(
+              (r) =>
+                r.host === host &&
+                provinces.some((a) => a[0] === r.province) &&
+                typeof r.ok === "boolean" &&
+                Number.isFinite(r.total) &&
+                r.total >= 0 &&
+                ["route", "test", "isp"].every((k) => typeof r[k] === "string" && r[k].trim()),
+            )
+          )
+            throw Error();
+          imports = d;
+          regionFilters();
+          $("areaTest").value = d[0].test;
+          $("areaRoute").value = d[0].route;
+          $("isp").value = "";
+          regional();
+        } catch {
+          $("importstatus").textContent =
+            "导入失败。请核对域名、省份简称、运营商、项目、线路、布尔结果和毫秒数。";
+        }
+        e.target.value = "";
+      };
+      $("cleanImport").onclick = () => {
+        imports = [];
+        regionFilters();
+      };
+      regionFilters();
+      for (const title of [
+        "时间",
+        "测试项目",
+        "入口",
+        "轮次",
+        "HTTP",
+        "接入节点",
+        "缓存",
+        "TCP",
+        "TLS",
+        "响应头",
+        "总耗时",
+        "字节数",
+        "校验结果",
+      ])
+        $("head").append(el("th", title));
+      choose("route", routes, "全部入口");
+      choose("rawTest", tests, "全部项目");
+      function raw() {
+        const subset = rows.filter(
+          (r) =>
+            (!$("route").value || r.route === $("route").value) &&
+            (!$("rawTest").value || r.test === $("rawTest").value) &&
+            ($("status").value === "all" || r.ok === ($("status").value === "pass")),
+        );
+        $("count").textContent = "已显示 " + subset.length + " / " + rows.length;
+        $("detail").replaceChildren();
+        for (const r of subset)
+          tableRow($("detail"), [
+            r.time.slice(11, 19),
+            r.test,
+            r.route,
+            r.phase + " " + r.round,
+            r.status,
+            r.pop || "—",
+            r.cache || "—",
+            r.tcp,
+            r.tls,
+            r.first,
+            r.total,
+            r.size,
+            el("b", r.ok ? "通过" : r.error || "失败", r.ok ? "ok" : "bad"),
+          ]);
+      }
+      for (const key of ["route", "rawTest", "status"]) $(key).onchange = raw;
+      raw();
+      for (const [name, desc] of n.findings || []) {
+        const card = el("div");
+        card.append(el("h3", name.replace(/^[0-9]+　/, "")), el("p", desc));
+        $("cards").append(card);
+      }
+      function more(name) {
+        const fold = el("details");
+        fold.append(el("summary", name));
+        $("extra").append(fold);
+        return fold;
+      }
+      if (n.strategy) {
+        const plan = more("配置建议与验证顺序");
+        plan.open = true;
+        for (const [title, body] of n.strategy) plan.append(el("h3", title), el("p", body));
+      }
+      if (n.sizes) {
+        const box = more("前端资源压缩实验"),
+          bars = el("div", "", "compression");
+        box.append(bars);
+        for (const [label, size] of n.sizes) {
+          const line = el("div"),
+            bar = el("i");
+          bar.style.width = (size / n.sizes[0][1]) * 100 + "%";
+          if (label.includes("Brotli")) bar.style.background = "#1ba482";
+          line.append(el("span", label), bar, el("span", (size / 1e6).toFixed(3) + " MB", "num"));
+          bars.append(line);
+        }
+        box.append(el("p", n.compression));
+      }
+      const method = more("测试口径与参考资料");
+      method.append(
+        el(
+          "p",
+          "成功率按完整请求计算。趋势线包含失败请求的实际结束时间，TCP 统计建连成功的请求，响应头和完整耗时只统计校验通过的样本。节点为空时该次请求未提供 CF-Ray。",
+        ),
+      );
+      for (const info of n.methods || []) method.append(el("p", info));
+      const links = el("div", "", "tools");
+      method.append(links);
+      for (const [label, link] of n.links || []) {
+        if (link.startsWith("https://")) {
+          const a = el("a", label);
+          a.href = link;
+          a.target = "_blank";
+          a.rel = "noreferrer";
+          links.append(a);
+        }
+      }
+    </script>
+  </body>
+</html>

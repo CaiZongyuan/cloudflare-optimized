@@ -8,6 +8,23 @@
 
 前端使用 `Next.js`，在浏览器里直接发起测速请求。后端使用 `FastAPI`，提供统一口径的 API 探针。
 
+## Edge Route Lab · Cloudflare × 1Panel
+
+用 [edge-route-lab](skills/edge-route-lab/SKILL.md) 核对 Cloudflare DNS、回源端口和 1Panel 反向代理，交错测试默认入口、候选线路和源站。报告同时展示成功率与完整下载耗时，支持查看网络结构、逐次请求和导入地区拨测数据。
+
+~~~sh
+npx skills add CaiZongyuan/cloudflare-optimized --skill edge-route-lab
+~~~
+
+也可从 [GitHub Release](https://github.com/CaiZongyuan/cloudflare-optimized/releases/tag/edge-route-lab-v1.0.0) 下载 ZIP 和离线 HTML 示例。打开示例后，切换到「主脚本」可看到部分入口在返回 HTTP 200 后仍然下载超时。
+
+独立脚本使用 Python 3.10+ 标准库。参考 [配置示例](skills/edge-route-lab/SKILL.md) 填写自己的域名和已知入口，生成一份新报告。
+
+~~~sh
+python skills/edge-route-lab/scripts/probe.py run.json samples.jsonl
+python skills/edge-route-lab/scripts/report.py samples.jsonl --out report.html
+~~~
+
 ## 目录结构
 
 - `app/`：测速页面和 Next.js 静态资源探针
